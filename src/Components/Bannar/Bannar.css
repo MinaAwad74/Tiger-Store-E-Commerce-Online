@@ -1,0 +1,162 @@
+/* ============================================================
+    Banner.css — Reda Online Store Hero Slider
+   ============================================================ */
+
+/* ── Wrapper ── */
+.banner {
+  margin-top: 100px;
+  position: relative;
+  width: 100%;
+  height: 440px;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ── Background Image (fills entire banner) ── */
+.banner__bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* ── Animations ── */
+.banner__bg-img--enter {
+  animation: fadeIn 0.4s ease forwards;
+}
+.banner__bg-img--exit {
+  animation: fadeOut 0.3s ease forwards;
+}
+.banner__content--enter {
+  animation: slideIn 0.4s ease forwards;
+}
+.banner__content--exit {
+  animation: slideOut 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-16px); }
+}
+
+/* ── Text Content (overlays on left) ── */
+.banner__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 420px;
+  height: 100%;
+  justify-content: center;
+  padding: 0 80px;
+}
+
+.banner__badge {
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 500;
+  color: #555;
+  letter-spacing: 0.5px;
+}
+
+.banner__title {
+  font-size: 46px;
+  font-weight: 800;
+  color: #1a8fe3;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.banner__subtitle {
+  font-size: 15px;
+  color: #777;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.banner__btn {
+  display: inline-block;
+  padding: 12px 32px;
+  background: #1a8fe3;
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  width: fit-content;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 14px rgba(26, 143, 227, 0.35);
+}
+.banner__btn:hover {
+  background: #0d6ebd;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(26, 143, 227, 0.45);
+}
+
+/* ── Dots ── */
+.banner__dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  z-index: 3;
+}
+
+.banner__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #c5dff5;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.25s, width 0.25s, border-radius 0.25s;
+}
+.banner__dot--active {
+  background: #1a8fe3;
+  width: 24px;
+  border-radius: 5px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1023px) {
+  .banner         { height: 360px; }
+  .banner__content { padding: 0 40px; }
+  .banner__title  { font-size: 36px; }
+}
+
+@media (max-width: 767px) {
+  .banner         { height: 300px; }
+  .banner__content { padding: 0 24px; max-width: 280px; gap: 12px; }
+  .banner__title  { font-size: 26px; }
+  .banner__subtitle { font-size: 13px; }
+  .banner__btn    { padding: 10px 22px; font-size: 13px; }
+}
+
+@media (max-width: 479px) {
+  .banner         { height: 260px; }
+  .banner__content { padding: 0 16px; }
+  .banner__title  { font-size: 22px; }
+  .banner__badge  { font-size: 11px; }
+}
